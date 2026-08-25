@@ -101,30 +101,6 @@ void Client::Main()
     }
 }
 
-struct TPKTV3 {
-    TPKTV3(WORD);
-    BYTE header;
-    BYTE padding;
-    WORD length;
-};
-
-TPKTV3::TPKTV3(WORD len)
-    : header(3), padding(0)
-{
-    length = PIPSocket::Host2Net(WORD(len + sizeof(TPKTV3)));
-}
-
-bool WriteTPKT(PTCPSocket & sock, const PBYTEArray & wtbuf)
-{
-    WORD len = (WORD)wtbuf.GetSize();
-    WORD tlen = len + sizeof(TPKTV3);
-    PBYTEArray tbuf(tlen);
-    BYTE *bptr = tbuf.GetPointer();
-    new (bptr) TPKTV3(len); // placement operator
-    memcpy(bptr + sizeof(TPKTV3), wtbuf, len);
-    return sock.Write(bptr, tlen);
-}
-
 void Client::SendGRQ()
 {
     PTime startTime;

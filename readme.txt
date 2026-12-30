@@ -13,6 +13,8 @@ To compile use H323Plus and PTLib and say "make optnoshared".
 
 Usage: check_h323 [-l|-g] [-p gk-port] [-t timeout] host
 
+Exit codes: 0 = OK, 2 = CRITICAL, 3 = UNKNOWN (usage error)
+
 Options:
 -g	send GRQ to host (default)
 -l	send LRQ to host

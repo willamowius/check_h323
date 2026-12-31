@@ -232,7 +232,7 @@ void Client::Check(bool sendLRQ)
         if (responseTime < 0)
             responseTime = 0; // system clock was set back during the check
         cout << "OK - " << reply.GetTagName() << " from " << gk_addr
-             << " | responseTime=" << fixed << setprecision(6) << responseTime << "s" << endl;
+             << " | responseTime=" << fixed << setprecision(3) << responseTime << "s" << endl;
         _exit(STATE_OK);
     }
 }
